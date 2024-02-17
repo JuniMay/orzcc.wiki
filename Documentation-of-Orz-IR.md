@@ -6,7 +6,7 @@ This is a brief guide of Orz IR.
 
 ## Value, Block, Function and Inst
 
-Orz IR 中为了实现内存安全使用了一个基于 `HashMap` 的（伪）链表实现了程序布局（Layout）的存储。所有的指令、常量或者基本块的数据全部通过 `Value` 这个类型进行索引，`Value` 和 `Block` 以及 `Function` 在语义上是不同的，但是其内部的编号使用同一个计数器进行分配（`usize` 应该用不完），`Value` 可以转换为 `Inst`，这个转换只是为了让程序的语义更清楚，因为 `Value` 还包含了常量值而不只是指令。
+Orz IR 中为了实现内存安全使用了一个基于 `HashMap` 的（伪）链表实现了程序布局（Layout）的存储。所有的指令、常量或者基本块的数据全部通过 `Value` 这个类型进行索引，`Value` 和 `Block` 以及 `Function` 在语义上是不同的，但是其内部的编号使用同一个计数器进行分配（`usize` 应该用不完），`Value` 可以转换为 `Inst`，这个转换只是为了让程序的语义更清楚，因为 `Value` 还包含了常量值而不只是指令。注意 `Block` 类型没有实现和 `Value` 的相互转换，二者可以完全独立，但是目前实现中内部的计数器仍然使用了同一个。
 
 用于分配内部编号的结构为 `ir::module::IdAllocator`，此外还实现了一个分配器 `ir::module::NameAllocator` 用于管理和分配变量/中间结果的名称。实际上内部就是简单的计数器。
 
