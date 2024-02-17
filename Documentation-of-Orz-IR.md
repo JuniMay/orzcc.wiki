@@ -24,4 +24,8 @@ Layout 和 Dfg 均存储在对应函数的 `ir::entities::FunctionData` 中。
 
 ## Pass
 
-对 IR 构建之后的操作使用 Pass 来完成。Pass Trait 才刚刚开始写所以可能也有些问题。可以先把 Printer 实现了试试。 
+对 IR 构建之后的操作使用 Pass 来完成。如何实现一个 Pass 可以参考目前 Printer 的实现。
+
+---
+
+更多的细节可以参考生成的文档。
