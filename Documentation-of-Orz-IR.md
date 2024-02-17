@@ -2,6 +2,8 @@ This is a brief guide of Orz IR.
 
 整体 IR 的设计参考了之前 [syc](https://github.com/JuniMay/syc) 以及 [koopa](https://github.com/pku-minic/koopa) 中的设计，同样都使用了组合而非继承进行抽象，将 IR 中的组件的数据和引用值（ID）分开来操作。
 
+更多的细节可以参考生成的文档。具体的构建一个 IR 并且输出的例子目前在 `main.rs` 中。
+
 ## Value, Block, Function and Inst
 
 Orz IR 中为了实现内存安全使用了一个基于 `HashMap` 的（伪）链表实现了程序布局（Layout）的存储。所有的指令、常量或者基本块的数据全部通过 `Value` 这个类型进行索引，`Value` 和 `Block` 以及 `Function` 在语义上是不同的，但是其内部的编号使用同一个计数器进行分配（`usize` 应该用不完），`Value` 可以转换为 `Inst`，这个转换只是为了让程序的语义更清楚，因为 `Value` 还包含了常量值而不只是指令。
@@ -25,7 +27,3 @@ Layout 和 Dfg 均存储在对应函数的 `ir::entities::FunctionData` 中。
 ## Pass
 
 对 IR 构建之后的操作使用 Pass 来完成。如何实现一个 Pass 可以参考目前 Printer 的实现。
-
----
-
-更多的细节可以参考生成的文档。
